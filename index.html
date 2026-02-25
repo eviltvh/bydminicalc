@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNCTVM — Consumo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════
+       SNCTVM DESIGN SYSTEM - CSS VARIABLES
+       ══════════════════════════════════════ */
+    :root {
+      --black-deep: #0A0A0A;
+      --white-warm: #FAFAF9;
+      --gray-bg: #F5F5F4;
+      --black-pure: #000000;
+      --gray-mid: #737373;
+      --gray-light: #D4D4D4;
+      --neon-yellow: #E8FF00;
+      --pink-shock: #FF3366;
+      --blue-electric: #00D9FF;
+
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+      --font-sans: 'Work Sans', system-ui, sans-serif;
+
+      --border-thick: 3px solid var(--black-pure);
+      --border-mid: 2px solid var(--black-pure);
+      --shadow-hard: 4px 4px 0px var(--black-pure);
+      --shadow-hard-sm: 3px 3px 0px var(--black-pure);
+    }
+
+    /* ══════════════════════════════════════
+       RESET & BASE
+       ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      transition: background-color 0.6s ease-out, color 0.6s ease-out;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════════════════════════
+       DAY / NIGHT THEMES
+       ══════════════════════════════════════ */
+    body.day {
+      background-color: var(--white-warm);
+      color: var(--black-pure);
+    }
+
+    body.night {
+      background-color: var(--black-deep);
+      color: var(--white-warm);
+    }
+
+    /* ══════════════════════════════════════
+       LAYOUT
+       ══════════════════════════════════════ */
+    .shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══════════════════════════════════════
+       HEADER
+       ══════════════════════════════════════ */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    body.day .logo { color: var(--black-pure); }
+    body.night .logo { color: var(--white-warm); }
+
+    .mode-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 2px solid var(--black-pure);
+      background: var(--neon-yellow);
+      color: var(--black-pure);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    body.night .mode-badge {
+      background: var(--pink-shock);
+      color: var(--white-warm);
+      border-color: var(--white-warm);
+      box-shadow: 3px 3px 0px var(--white-warm);
+    }
+
+    /* ══════════════════════════════════════
+       CLOCK
+       ══════════════════════════════════════ */
+    .clock-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .clock-time {
+      font-family: var(--font-serif);
+      font-size: 72px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .clock-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gray-mid);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* clock bar */
+    .clock-bar-wrap {
+      margin-top: 20px;
+      position: relative;
+      height: 6px;
+      border: 2px solid var(--black-pure);
+      background: var(--gray-bg);
+    }
+
+    body.night .clock-bar-wrap {
+      border-color: var(--gray-mid);
+      background: #1a1a1a;
+    }
+
+    .clock-bar-fill {
+      height: 100%;
+      transition: width 1s linear;
+    }
+
+    body.day .clock-bar-fill { background: var(--neon-yellow); }
+    body.night .clock-bar-fill { background: var(--pink-shock); }
+
+    .clock-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray-mid);
+      letter-spacing: 0.1em;
+    }
+
+    /* ══════════════════════════════════════
+       DIVIDER
+       ══════════════════════════════════════ */
+    .divider {
+      height: 3px;
+      background: var(--black-pure);
+      margin: 0 0 32px 0;
+    }
+
+    body.night .divider {
+      background: var(--gray-mid);
+    }
+
+    /* ══════════════════════════════════════
+       MAIN CARD
+       ══════════════════════════════════════ */
+    .card {
+      background: var(--white-warm);
+      border: var(--border-thick);
+      padding: 28px 24px;
+      position: relative;
+      box-shadow: var(--shadow-hard);
+      margin-bottom: 24px;
+    }
+
+    body.night .card {
+      background: #141414;
+      border-color: var(--gray-mid);
+      box-shadow: 4px 4px 0px var(--gray-mid);
+    }
+
+    .card-accent {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 4px;
+      height: 24px;
+      background: var(--neon-yellow);
+    }
+
+    body.night .card-accent {
+      background: var(--pink-shock);
+    }
+
+    .card-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    body.day .card-title { color: var(--black-pure); }
+    body.night .card-title { color: var(--white-warm); }
+
+    .card-subtitle {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--gray-mid);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════════
+       INPUT GROUP
+       ══════════════════════════════════════ */
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .input-field {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border: var(--border-mid);
+      border-right: none;
+      background: transparent;
+      outline: none;
+      color: var(--black-pure);
+      transition: border-color 0.2s;
+      -moz-appearance: textfield;
+    }
+
+    .input-field::-webkit-inner-spin-button,
+    .input-field::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+
+    body.night .input-field {
+      color: var(--white-warm);
+      border-color: var(--gray-mid);
+    }
+
+    .input-field:focus {
+      border-color: var(--neon-yellow);
+    }
+
+    body.night .input-field:focus {
+      border-color: var(--pink-shock);
+    }
+
+    .input-suffix {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border: var(--border-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gray-bg);
+      color: var(--gray-mid);
+      min-width: 50px;
+    }
+
+    body.night .input-suffix {
+      background: #1a1a1a;
+      border-color: var(--gray-mid);
+    }
+
+    /* ══════════════════════════════════════
+       BUTTONS
+       ══════════════════════════════════════ */
+    .btn-primary {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 16px 24px;
+      background: var(--neon-yellow);
+      color: var(--black-pure);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--black-pure);
+    }
+
+    .btn-primary:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px var(--black-pure);
+    }
+
+    .btn-primary:disabled {
+      background: var(--gray-light);
+      color: var(--gray-mid);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-secondary {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      background: transparent;
+      color: var(--gray-mid);
+      border: 2px solid var(--gray-light);
+      cursor: pointer;
+      transition: all 0.15s;
+      width: 100%;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--black-pure);
+      color: var(--black-pure);
+    }
+
+    body.night .btn-secondary:hover {
+      border-color: var(--white-warm);
+      color: var(--white-warm);
+    }
+
+    /* ══════════════════════════════════════
+       RESULT CARD
+       ══════════════════════════════════════ */
+    .result-card {
+      background: var(--neon-yellow);
+      border: var(--border-thick);
+      box-shadow: 6px 6px 0px var(--black-pure);
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black-pure);
+      opacity: 0.6;
+      margin-bottom: 12px;
+    }
+
+    .result-amount {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--black-pure);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .result-breakdown {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--black-pure);
+      opacity: 0.5;
+      letter-spacing: 0.05em;
+      margin-bottom: 0;
+    }
+
+    .btn-copy {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 16px 24px;
+      background: var(--black-pure);
+      color: var(--neon-yellow);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .btn-copy:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--black-pure);
+    }
+
+    .btn-copy:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px var(--black-pure);
+    }
+
+    .btn-copy.copied {
+      background: var(--neon-yellow);
+      color: var(--black-pure);
+    }
+
+    /* ══════════════════════════════════════
+       STORED VALUE INDICATOR
+       ══════════════════════════════════════ */
+    .stored-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 2px dashed var(--gray-light);
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-mid);
+    }
+
+    body.night .stored-indicator {
+      border-color: #333;
+    }
+
+    .stored-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--neon-yellow);
+      border: 1.5px solid var(--black-pure);
+      flex-shrink: 0;
+    }
+
+    body.night .stored-dot {
+      background: var(--pink-shock);
+      border-color: var(--gray-mid);
+    }
+
+    .stored-value {
+      font-weight: 700;
+      color: var(--black-pure);
+    }
+
+    body.night .stored-value {
+      color: var(--white-warm);
+    }
+
+    /* ══════════════════════════════════════
+       HISTORY
+       ══════════════════════════════════════ */
+    .history-section {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .history-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-light);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    body.night .history-item {
+      border-color: #222;
+    }
+
+    .history-date {
+      color: var(--gray-mid);
+    }
+
+    .history-cost {
+      font-weight: 700;
+    }
+
+    body.day .history-cost { color: var(--black-pure); }
+    body.night .history-cost { color: var(--white-warm); }
+
+    .history-empty {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--gray-mid);
+      font-style: italic;
+    }
+
+    .btn-clear-history {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      color: var(--gray-mid);
+      cursor: pointer;
+      padding: 4px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-clear-history:hover {
+      color: var(--pink-shock);
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════ */
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-light);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray-mid);
+      letter-spacing: 0.1em;
+    }
+
+    body.night .footer {
+      border-color: #222;
+    }
+
+    /* ══════════════════════════════════════
+       HIDDEN STATES
+       ══════════════════════════════════════ */
+    .hidden { display: none !important; }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+       ══════════════════════════════════════ */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+
+    /* ══════════════════════════════════════
+       OVERRIDE TOGGLE (manual day/night)
+       ══════════════════════════════════════ */
+    .toggle-mode {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: none;
+      border: 1.5px solid var(--gray-light);
+      color: var(--gray-mid);
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-mode:hover {
+      border-color: var(--gray-mid);
+    }
+  </style>
+</head>
+<body class="day">
+  <div class="shell">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">SNCTVM</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="toggle-mode" id="toggleMode" title="Cambiar modo manualmente">⟳</button>
+        <div class="mode-badge" id="modeBadge">DÍA</div>
+      </div>
+    </header>
+
+    <!-- CLOCK -->
+    <section class="clock-section">
+      <div class="clock-time" id="clockTime">00:00</div>
+      <div class="clock-date" id="clockDate"></div>
+      <div class="clock-bar-wrap">
+        <div class="clock-bar-fill" id="clockBar" style="width:0%"></div>
+      </div>
+      <div class="clock-bar-labels">
+        <span id="barStart">6AM</span>
+        <span id="barEnd">6PM</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══ DAY VIEW: Morning Input ═══ -->
+    <section id="viewDay" class="animate-in">
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">[REGISTRO MAÑANA]</div>
+        <div class="card-title">¿Batería actual?</div>
+        <div class="card-subtitle">Registra el porcentaje de batería de esta mañana.</div>
+
+        <div class="input-group">
+          <label class="input-label">Porcentaje</label>
+          <div class="input-row">
+            <input type="number" class="input-field" id="inputMorning" min="0" max="100" placeholder="55" autocomplete="off">
+            <div class="input-suffix">%</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btnSaveMorning">→ GUARDAR LECTURA</button>
+      </div>
+
+      <!-- Show if there's already a stored morning value -->
+      <div class="stored-indicator hidden" id="morningStored">
+        <div class="stored-dot"></div>
+        <span>Mañana registrada: <span class="stored-value" id="morningStoredVal">—</span>%</span>
+      </div>
+
+      <button class="btn-secondary hidden" id="btnOverrideMorning">REEMPLAZAR LECTURA</button>
+    </section>
+
+    <!-- ═══ NIGHT VIEW: Night Input + Calc ═══ -->
+    <section id="viewNight" class="hidden animate-in">
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">[REGISTRO NOCHE]</div>
+        <div class="card-title">¿Batería ahora?</div>
+        <div class="card-subtitle">Registra el porcentaje actual para calcular el consumo del día.</div>
+
+        <!-- Show morning stored -->
+        <div class="stored-indicator" id="nightMorningRef">
+          <div class="stored-dot"></div>
+          <span>Mañana: <span class="stored-value" id="nightMorningVal">—</span>%</span>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Porcentaje actual</label>
+          <div class="input-row">
+            <input type="number" class="input-field" id="inputNight" min="0" max="100" placeholder="30" autocomplete="off">
+            <div class="input-suffix">%</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btnCalc">→ CALCULAR CONSUMO</button>
+      </div>
+    </section>
+
+    <!-- ═══ RESULT VIEW ═══ -->
+    <section id="viewResult" class="hidden animate-in">
+      <div class="result-card">
+        <div class="result-label">[CONSUMO DE HOY]</div>
+        <div class="result-amount" id="resultAmount">$0</div>
+        <div class="result-breakdown" id="resultBreakdown">0% → 0kWh × $8</div>
+      </div>
+
+      <button class="btn-copy" id="btnCopy">→ COPIAR MENSAJE</button>
+      <button class="btn-secondary" id="btnReset">NUEVO CÁLCULO</button>
+    </section>
+
+    <!-- ═══ WAITING (morning saved, waiting for night) ═══ -->
+    <section id="viewWaiting" class="hidden animate-in">
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">[ESPERANDO]</div>
+        <div class="card-title">Lectura guardada</div>
+        <div class="card-subtitle">El registro de la mañana ya está guardado. Vuelve en la noche para calcular el consumo, o cambia a modo noche manualmente.</div>
+
+        <div class="stored-indicator">
+          <div class="stored-dot"></div>
+          <span>Mañana: <span class="stored-value" id="waitingVal">—</span>%</span>
+        </div>
+      </div>
+
+      <button class="btn-secondary" id="btnGoNight">→ IR A MODO NOCHE</button>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="history-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div class="history-label">[HISTORIAL]</div>
+        <button class="btn-clear-history hidden" id="btnClearHistory">Limpiar</button>
+      </div>
+      <div id="historyList">
+        <div class="history-empty">Sin registros aún</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      SNCTVM CONSUMO — 37kWh × $8/kWh — bynd
+    </footer>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════
+    // SNCTVM BATTERY COST CALCULATOR
+    // micro-db: localStorage  — bynd
+    // ══════════════════════════════════════
+
+    const DB_KEYS = {
+      morning: 'snctvm_morning',
+      morningDate: 'snctvm_morning_date',
+      history: 'snctvm_history',
+      modeOverride: 'snctvm_mode_override'
+    };
+
+    const BATTERY_KWH = 37;
+    const COST_PER_KWH = 8;
+
+    // ─── DOM refs ───
+    const $ = id => document.getElementById(id);
+    const body = document.body;
+
+    const clockTime = $('clockTime');
+    const clockDate = $('clockDate');
+    const clockBar = $('clockBar');
+    const modeBadge = $('modeBadge');
+    const barStart = $('barStart');
+    const barEnd = $('barEnd');
+
+    const viewDay = $('viewDay');
+    const viewNight = $('viewNight');
+    const viewResult = $('viewResult');
+    const viewWaiting = $('viewWaiting');
+
+    const inputMorning = $('inputMorning');
+    const inputNight = $('inputNight');
+
+    const morningStored = $('morningStored');
+    const morningStoredVal = $('morningStoredVal');
+    const nightMorningVal = $('nightMorningVal');
+    const waitingVal = $('waitingVal');
+
+    const btnSaveMorning = $('btnSaveMorning');
+    const btnOverrideMorning = $('btnOverrideMorning');
+    const btnCalc = $('btnCalc');
+    const btnCopy = $('btnCopy');
+    const btnReset = $('btnReset');
+    const btnGoNight = $('btnGoNight');
+    const btnClearHistory = $('btnClearHistory');
+    const toggleMode = $('toggleMode');
+
+    const resultAmount = $('resultAmount');
+    const resultBreakdown = $('resultBreakdown');
+    const historyList = $('historyList');
+
+    // ─── State ───
+    let isNight = false;
+    let manualOverride = false;
+
+    // ─── Clock ───
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+
+      clockTime.textContent =
+        String(h).padStart(2, '0') + ':' +
+        String(m).padStart(2, '0');
+
+      const days = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+      const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+      clockDate.textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      // bar progress: day 6-18, night 18-6
+      if (!manualOverride) {
+        isNight = h >= 18 || h < 6;
+      }
+
+      let progress;
+      if (isNight) {
+        // 18:00 → 06:00 = 12h
+        const nightH = h >= 18 ? h - 18 : h + 6;
+        progress = ((nightH * 3600 + m * 60 + s) / (12 * 3600)) * 100;
+        barStart.textContent = '6PM';
+        barEnd.textContent = '6AM';
+      } else {
+        // 06:00 → 18:00
+        const dayH = h - 6;
+        progress = ((dayH * 3600 + m * 60 + s) / (12 * 3600)) * 100;
+        barStart.textContent = '6AM';
+        barEnd.textContent = '6PM';
+      }
+      clockBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+
+      // theme
+      if (isNight) {
+        body.classList.remove('day');
+        body.classList.add('night');
+        modeBadge.textContent = 'NOCHE';
+      } else {
+        body.classList.remove('night');
+        body.classList.add('day');
+        modeBadge.textContent = 'DÍA';
+      }
+    }
+
+    // ─── View management ───
+    function hideAll() {
+      [viewDay, viewNight, viewResult, viewWaiting].forEach(v => v.classList.add('hidden'));
+    }
+
+    function show(el) {
+      el.classList.remove('hidden');
+    }
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function hasMorningToday() {
+      return localStorage.getItem(DB_KEYS.morningDate) === todayStr() &&
+             localStorage.getItem(DB_KEYS.morning) !== null;
+    }
+
+    function getMorning() {
+      return parseFloat(localStorage.getItem(DB_KEYS.morning));
+    }
+
+    function route() {
+      hideAll();
+
+      if (isNight && hasMorningToday()) {
+        // Night mode with morning data → show night input
+        nightMorningVal.textContent = getMorning();
+        show(viewNight);
+      } else if (!isNight && hasMorningToday()) {
+        // Day mode, morning already saved → waiting
+        waitingVal.textContent = getMorning();
+        show(viewWaiting);
+      } else {
+        // Day mode or night without morning → show morning input
+        const mv = hasMorningToday();
+        if (mv) {
+          morningStoredVal.textContent = getMorning();
+          morningStored.classList.remove('hidden');
+          btnOverrideMorning.classList.remove('hidden');
+          btnSaveMorning.textContent = '→ GUARDAR LECTURA';
+        } else {
+          morningStored.classList.add('hidden');
+          btnOverrideMorning.classList.add('hidden');
+        }
+        show(viewDay);
+      }
+
+      renderHistory();
+    }
+
+    // ─── Actions ───
+    btnSaveMorning.addEventListener('click', () => {
+      const val = parseFloat(inputMorning.value);
+      if (isNaN(val) || val < 0 || val > 100) return;
+
+      localStorage.setItem(DB_KEYS.morning, val);
+      localStorage.setItem(DB_KEYS.morningDate, todayStr());
+      inputMorning.value = '';
+      route();
+    });
+
+    btnOverrideMorning.addEventListener('click', () => {
+      localStorage.removeItem(DB_KEYS.morning);
+      localStorage.removeItem(DB_KEYS.morningDate);
+      morningStored.classList.add('hidden');
+      btnOverrideMorning.classList.add('hidden');
+    });
+
+    btnCalc.addEventListener('click', () => {
+      const nightVal = parseFloat(inputNight.value);
+      const morningVal = getMorning();
+      if (isNaN(nightVal) || nightVal < 0 || nightVal > 100) return;
+      if (isNaN(morningVal)) return;
+
+      const diff = morningVal - nightVal;
+      if (diff <= 0) {
+        alert('El valor nocturno debe ser menor que el matutino.');
+        return;
+      }
+
+      const kwh = (diff / 100) * BATTERY_KWH;
+      const cost = kwh * COST_PER_KWH;
+
+      resultAmount.textContent = '$' + cost.toFixed(2);
+      resultBreakdown.textContent = `${morningVal}% → ${nightVal}% = ${diff}% · ${kwh.toFixed(2)}kWh × $${COST_PER_KWH}`;
+
+      // Save to history
+      const history = JSON.parse(localStorage.getItem(DB_KEYS.history) || '[]');
+      history.unshift({
+        date: todayStr(),
+        morning: morningVal,
+        night: nightVal,
+        diff,
+        kwh: kwh.toFixed(2),
+        cost: cost.toFixed(2)
+      });
+      // Keep last 30
+      if (history.length > 30) history.pop();
+      localStorage.setItem(DB_KEYS.history, JSON.stringify(history));
+
+      // Clear morning
+      localStorage.removeItem(DB_KEYS.morning);
+      localStorage.removeItem(DB_KEYS.morningDate);
+
+      hideAll();
+      show(viewResult);
+      renderHistory();
+    });
+
+    btnCopy.addEventListener('click', () => {
+      const amount = resultAmount.textContent;
+      const msg = `el consumo de hoy fue de ${amount}`;
+      navigator.clipboard.writeText(msg).then(() => {
+        btnCopy.textContent = '✓ COPIADO';
+        btnCopy.classList.add('copied');
+        setTimeout(() => {
+          btnCopy.textContent = '→ COPIAR MENSAJE';
+          btnCopy.classList.remove('copied');
+        }, 2000);
+      });
+    });
+
+    btnReset.addEventListener('click', () => {
+      inputNight.value = '';
+      route();
+    });
+
+    btnGoNight.addEventListener('click', () => {
+      manualOverride = true;
+      isNight = true;
+      updateClock();
+      route();
+    });
+
+    toggleMode.addEventListener('click', () => {
+      manualOverride = true;
+      isNight = !isNight;
+      updateClock();
+      route();
+    });
+
+    // ─── History ───
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem(DB_KEYS.history) || '[]');
+      if (history.length === 0) {
+        historyList.innerHTML = '<div class="history-empty">Sin registros aún</div>';
+        btnClearHistory.classList.add('hidden');
+        return;
+      }
+
+      btnClearHistory.classList.remove('hidden');
+      historyList.innerHTML = history.slice(0, 7).map(h => `
+        <div class="history-item">
+          <span class="history-date">${h.date}</span>
+          <span class="history-cost">$${h.cost} · ${h.diff}%</span>
+        </div>
+      `).join('');
+    }
+
+    btnClearHistory.addEventListener('click', () => {
+      if (confirm('¿Limpiar historial?')) {
+        localStorage.removeItem(DB_KEYS.history);
+        renderHistory();
+      }
+    });
+
+    // ─── Enter key on inputs ───
+    inputMorning.addEventListener('keydown', e => {
+      if (e.key === 'Enter') btnSaveMorning.click();
+    });
+    inputNight.addEventListener('keydown', e => {
+      if (e.key === 'Enter') btnCalc.click();
+    });
+
+    // ─── Init ───
+    updateClock();
+    route();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
